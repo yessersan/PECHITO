@@ -306,6 +306,63 @@
       .reveal { opacity:1; transform:none; }
       .speed-line { display:none; }
     }
+  
+
+    /* =========================================================
+       FUNCIONES DE DEMOSTRACIÓN — conserva la identidad original
+       ========================================================= */
+    .tracking-tools { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; margin-top:20px; }
+    .tracking-tools input,.demo-form input,.demo-form select,.demo-form textarea,.chat-compose input {
+      width:100%; min-width:0; border:1px solid var(--borde); border-radius:13px; padding:13px 15px;
+      color:var(--azul); background:#fff; outline:none; font:inherit;
+    }
+    .tracking-tools input:focus,.demo-form input:focus,.demo-form select:focus,.demo-form textarea:focus,.chat-compose input:focus { border-color:var(--naranja); box-shadow:0 0 0 3px rgba(253,99,3,.12); }
+    .tracking-tools .btn { white-space:nowrap; }
+    .demo-result { display:none; margin-top:17px; padding:19px 21px; border:1px solid var(--borde); border-radius:16px; background:#f8faff; color:var(--texto); }
+    .demo-result.show { display:block; animation:demoAppear .3s ease; }
+    .demo-result h3 { color:var(--azul); font-style:normal; font-size:1.15rem; margin:0 0 7px; }
+    .demo-result p { margin:5px 0; font-size:.94rem; }
+    .demo-status { display:inline-flex; padding:5px 11px; border-radius:30px; color:#b94a00; background:#fff0e6; font-weight:800; font-size:.82rem; margin:5px 0 9px; }
+    .demo-timeline { margin:13px 0 0 7px; padding-left:19px; border-left:2px solid #dce6f4; }
+    .demo-timeline div { position:relative; margin:0 0 12px; }
+    .demo-timeline div:before { content:""; position:absolute; left:-25px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--naranja); }
+    .demo-actions-section { background:#f7f9fd; }
+    .demo-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .demo-panel { padding:30px; border-radius:var(--radio); background:#fff; border:1px solid var(--borde); box-shadow:var(--sombra); }
+    .demo-panel-head { display:flex; align-items:center; gap:14px; margin-bottom:21px; }
+    .demo-panel-icon { width:50px; height:50px; flex:0 0 auto; display:grid; place-items:center; color:var(--naranja); background:#fff1e9; border-radius:15px; }
+    .demo-panel-icon svg { width:26px; height:26px; }
+    .demo-panel h3 { margin:0 0 4px; color:var(--azul); font-size:1.35rem; font-style:normal; }
+    .demo-panel-head p { margin:0; color:var(--gris); font-size:.9rem; }
+    .demo-form { display:grid; gap:13px; }
+    .demo-form label { display:block; margin-bottom:6px; color:var(--azul); font-weight:800; font-size:.9rem; }
+    .demo-form .btn { width:100%; margin-top:3px; }
+    .demo-hint { margin:13px 0 0; color:#8794a8; font-size:.78rem; }
+    .demo-toast { position:fixed; left:50%; bottom:25px; z-index:3000; transform:translate(-50%,100px); opacity:0; padding:13px 19px; max-width:calc(100% - 30px); border-radius:13px; color:#fff; background:var(--azul-oscuro); box-shadow:var(--sombra); transition:.3s; text-align:center; }
+    .demo-toast.show { transform:translate(-50%,0); opacity:1; }
+    .floating-chat { position:fixed; right:22px; bottom:22px; z-index:1800; }
+    .floating-chat-toggle { width:60px; height:60px; border:0; border-radius:50%; display:grid; place-items:center; color:white; background:var(--naranja); box-shadow:0 10px 28px rgba(1,39,102,.25); cursor:pointer; transition:transform .2s; }
+    .floating-chat-toggle:hover { transform:translateY(-4px) scale(1.04); }
+    .floating-chat-toggle svg { width:27px; height:27px; }
+    .floating-chat-panel { display:none; position:absolute; right:0; bottom:75px; width:min(350px,calc(100vw - 35px)); height:430px; overflow:hidden; flex-direction:column; border:1px solid var(--borde); border-radius:20px; background:white; box-shadow:0 18px 55px rgba(0,20,55,.22); }
+    .floating-chat-panel.open { display:flex; animation:demoAppear .25s ease; }
+    .floating-chat-head { display:flex; align-items:center; gap:11px; padding:15px 17px; color:white; background:var(--azul); }
+    .floating-chat-head .chat-avatar { width:39px; height:39px; }
+    .floating-chat-head strong { display:block; font:800 .98rem var(--titulo); }
+    .floating-chat-head small { color:rgba(255,255,255,.72); }
+    .floating-chat-messages { flex:1; overflow:auto; padding:15px; background:#f7f9fd; }
+    .floating-chat-messages .bubble { max-width:90%; margin:0 0 10px; font-size:.9rem; }
+    .floating-chat-messages .bubble.user { margin-left:auto; background:var(--azul); color:#fff; border-radius:15px 4px 15px 15px; }
+    .chat-compose { display:flex; gap:8px; padding:11px; border-top:1px solid var(--borde); }
+    .chat-compose input { padding:10px 12px; font-size:.9rem; }
+    .chat-compose button { width:42px; flex:0 0 42px; display:grid; place-items:center; border:0; border-radius:12px; color:white; background:var(--naranja); cursor:pointer; }
+    .chat-compose button svg { width:19px; height:19px; }
+    .demo-wa { display:flex; align-items:center; justify-content:center; gap:9px; margin-top:12px; color:var(--azul); font-size:.88rem; font-weight:800; cursor:pointer; background:none; border:0; width:100%; }
+    .demo-wa svg { width:20px; height:20px; color:#179b61; }
+    @keyframes demoAppear { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
+    @media(max-width:760px) { .demo-grid { grid-template-columns:1fr; } .tracking-tools { grid-template-columns:1fr; } .tracking-tools .btn { width:100%; } }
+    @media(max-width:440px) { .demo-panel { padding:23px 19px; } .floating-chat { right:15px; bottom:15px; } }
+
   </style>
 </head>
 <body>
@@ -369,7 +426,57 @@
             <span class="progress-label" id="progressPercent">38%</span>
           </div>
         </div>
+
+        <div class="tracking-tools" aria-label="Consultar número de guía">
+          <input id="guideInput" type="text" autocomplete="off" placeholder="Ingresa tu número de guía (ej. PC-2026-001)" aria-label="Número de guía">
+          <button class="btn" id="trackButton" type="button">Consultar envío <span class="arrow">→</span></button>
+        </div>
+        <div class="demo-result" id="trackingResult" aria-live="polite"></div>
+
         <p style="text-align:right;color:#8a98ad;font-size:.75rem;margin:9px 5px 0">Demostración visual · No corresponde a una guía real</p>
+      </div>
+    </section>
+
+
+    <!-- Herramientas interactivas: cotización y registro simulado -->
+    <section class="section demo-actions-section" id="cotizar">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <span class="eyebrow">Haz tu envío con nosotros</span>
+          <h2>Cotiza y registra<br><span style="color:var(--naranja)">tu paquete.</span></h2>
+          <p class="section-intro">Prueba el proceso de atención de Pechito Courier. Los datos y tarifas son únicamente demostrativos.</p>
+        </div>
+        <div class="demo-grid">
+          <article class="demo-panel reveal">
+            <div class="demo-panel-head">
+              <div class="demo-panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M5 7v13h14V7M8 4h8M9 11h6M9 15h6"/><path d="M12 2v2"/></svg></div>
+              <div><h3>Solicitar cotización</h3><p>Calcula un precio referencial.</p></div>
+            </div>
+            <form class="demo-form" id="quoteForm">
+              <div><label for="quoteOrigin">Ciudad de origen</label><input id="quoteOrigin" name="origin" placeholder="Ej. Huánuco" required></div>
+              <div><label for="quoteDestination">Ciudad de destino</label><input id="quoteDestination" name="destination" placeholder="Ej. Lima" required></div>
+              <div><label for="quoteType">Tipo de envío</label><select id="quoteType" name="type" required><option value="">Selecciona el tamaño</option><option value="Documento">Documento</option><option value="Pequeño">Paquete pequeño</option><option value="Mediano">Paquete mediano</option><option value="Grande">Paquete grande</option></select></div>
+              <button class="btn" type="submit">Calcular cotización <span class="arrow">→</span></button>
+            </form>
+            <p class="demo-hint">Tarifas ficticias para probar la página; no constituyen una oferta comercial.</p>
+            <div class="demo-result" id="quoteResult" aria-live="polite"></div>
+          </article>
+          <article class="demo-panel reveal delay-1">
+            <div class="demo-panel-head">
+              <div class="demo-panel-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="M3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5"/></svg></div>
+              <div><h3>Registrar un paquete</h3><p>Genera una guía de demostración.</p></div>
+            </div>
+            <form class="demo-form" id="shipmentForm">
+              <div><label for="senderName">Nombre del remitente</label><input id="senderName" name="sender" placeholder="Nombre completo" required></div>
+              <div><label for="receiverName">Nombre del destinatario</label><input id="receiverName" name="receiver" placeholder="Nombre completo" required></div>
+              <div><label for="receiverAddress">Dirección de destino</label><input id="receiverAddress" name="address" placeholder="Dirección y ciudad" required></div>
+              <div><label for="shipmentType">Tipo de paquete</label><select id="shipmentType" name="type" required><option value="">Selecciona el tipo</option><option>Documento</option><option>Paquete pequeño</option><option>Paquete mediano</option><option>Paquete grande</option></select></div>
+              <button class="btn" type="submit">Registrar envío <span class="arrow">→</span></button>
+            </form>
+            <p class="demo-hint">La guía se guarda en este navegador para que puedas probar el seguimiento.</p>
+            <div class="demo-result" id="shipmentResult" aria-live="polite"></div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -532,16 +639,17 @@
         </div>
         <div class="footer-col">
           <h3>Contáctanos</h3>
-          <p>Teléfono: [Colocar número]</p>
-          <p>Correo: [Colocar correo]</p>
-          <p>Dirección: [Colocar dirección]</p>
+          <p>Teléfono: 997 125 047</p>
+          <p>Correo: 
+pechitocourier@gmail.com</p>
+          
         </div>
         <div class="footer-col">
           <h3>Estamos para ayudarte</h3>
           <a href="#nosotros">Conoce nuestra marca</a>
           <a href="#valores">Nuestros valores</a>
           <a href="#seguimiento">Seguimiento de envío</a>
-          <p>Horario: [Colocar horario de atención]</p>
+          <p>Horario: 8:00 am a 20:00 pm</p>
         </div>
       </div>
       <div class="footer-bottom">
@@ -550,6 +658,20 @@
       </div>
     </div>
   </footer>
+
+
+  <!-- Chat interactivo de demostración -->
+  <div class="floating-chat">
+    <section class="floating-chat-panel" id="floatingChatPanel" aria-label="Chat de Pechito Courier">
+      <div class="floating-chat-head"><div class="chat-avatar">P</div><div><strong>Pechito Courier</strong><small>Asistente virtual · Demostración</small></div></div>
+      <div class="floating-chat-messages" id="floatingChatMessages" aria-live="polite">
+        <div class="bubble">¡Hola! 👋 Soy el asistente de Pechito Courier. ¿Te ayudo con tu envío?</div>
+      </div>
+      <form class="chat-compose" id="floatingChatForm"><input id="floatingChatInput" placeholder="Escribe tu consulta…" autocomplete="off" required aria-label="Escribe tu consulta"><button type="submit" aria-label="Enviar mensaje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button></form>
+    </section>
+    <button class="floating-chat-toggle" id="floatingChatToggle" type="button" aria-label="Abrir chat" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8v.5Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg></button>
+  </div>
+  <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
 
   <script>
     // Menú adaptable para celulares.
@@ -617,5 +739,89 @@
     // Año automático en el pie de página.
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
+
+  <script>
+    // Funciones de demostración: no requieren servidor ni base de datos.
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const sampleGuides = {
+        'PC-2026-001': { sender:'María López', receiver:'Carlos Pérez', origin:'Huánuco', destination:'Lima', status:'En camino', percent:65, events:[['Envío registrado','Tu paquete fue registrado correctamente.'],['Paquete recibido','Recibimos tu paquete en el centro de despacho.'],['En camino','Tu envío se encuentra en tránsito hacia su destino.']] },
+        'PC-2026-002': { sender:'José Ramírez', receiver:'Ana Torres', origin:'Huánuco', destination:'Tingo María', status:'En reparto', percent:85, events:[['Envío registrado','Tu paquete fue registrado correctamente.'],['En camino','El paquete llegó a la ciudad de destino.'],['En reparto','El repartidor está preparando la entrega.']] },
+        'PC-2026-003': { sender:'Lucía Díaz', receiver:'Pedro Rojas', origin:'Lima', destination:'Huánuco', status:'Entregado', percent:100, events:[['Envío registrado','Tu paquete fue registrado correctamente.'],['En camino','El paquete llegó a la ciudad de destino.'],['Entregado','El envío figura como entregado en esta simulación.']] }
+      };
+      const storageKey = 'pechitoCourierDemoShipments';
+      const getSaved = () => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { return {}; } };
+      const save = (data) => { try { localStorage.setItem(storageKey, JSON.stringify(data)); } catch {} };
+      let toastTimer;
+      function toast(message) {
+        const el = $('demoToast'); if (!el) return;
+        el.textContent = message; el.classList.add('show');
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('show'), 3300);
+      }
+      function showResult(el, html) { el.innerHTML = html; el.classList.add('show'); }
+      function track() {
+        const code = $('guideInput').value.trim().toUpperCase();
+        const result = $('trackingResult');
+        if (!code) { toast('Ingresa tu número de guía para continuar.'); $('guideInput').focus(); return; }
+        const shipment = sampleGuides[code] || getSaved()[code];
+        if (!shipment) {
+          showResult(result, '<h3>No encontramos esa guía</h3><p>Revisa el código o prueba con <strong>PC-2026-001</strong>, <strong>PC-2026-002</strong> o <strong>PC-2026-003</strong>.</p>');
+          return;
+        }
+        const events = (shipment.events || [['Envío registrado','El paquete fue registrado en esta demostración.']]).map(([title,desc]) => `<div><strong>${title}</strong><p>${desc}</p></div>`).join('');
+        showResult(result, `<h3>Información de tu envío</h3><p><strong>Número de guía:</strong> ${code}</p><span class="demo-status">${shipment.status || 'Registrado'}</span><p><strong>Remitente:</strong> ${escapeHtml(shipment.sender)}</p><p><strong>Destinatario:</strong> ${escapeHtml(shipment.receiver)}</p><p><strong>Origen:</strong> ${escapeHtml(shipment.origin || 'Por confirmar')}</p><p><strong>Destino:</strong> ${escapeHtml(shipment.destination)}</p><div class="demo-timeline">${events}</div><p class="demo-hint">Estado ficticio para presentación de la página.</p>`);
+      }
+      function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+      $('trackButton')?.addEventListener('click', track);
+      $('guideInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') track(); });
+
+      $('quoteForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const rates = {Documento:10, Pequeño:15, Mediano:25, Grande:40};
+        const type = fd.get('type'); const price = rates[type];
+        showResult($('quoteResult'), `<h3>Tu cotización referencial</h3><p><strong>Ruta:</strong> ${escapeHtml(fd.get('origin'))} → ${escapeHtml(fd.get('destination'))}</p><p><strong>Tipo:</strong> ${escapeHtml(type)}</p><p><strong>Precio simulado:</strong> <strong style="color:var(--naranja);font-size:1.35rem">S/ ${price.toFixed(2)}</strong></p><p class="demo-hint">Importe de ejemplo. No es una tarifa oficial de Pechito Courier.</p>`);
+        toast('Cotización de demostración calculada.');
+      });
+
+      $('shipmentForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        const saved = getSaved();
+        const code = 'PC-' + new Date().getFullYear() + '-' + String(Date.now()).slice(-6);
+        saved[code] = {sender:fd.get('sender'), receiver:fd.get('receiver'), origin:'Por confirmar', destination:fd.get('address'), status:'Registrado', percent:10, events:[['Envío registrado','El paquete fue registrado en esta demostración.']]};
+        save(saved);
+        showResult($('shipmentResult'), `<h3>¡Registro de demostración exitoso!</h3><p>Se generó tu número de guía:</p><p style="font-size:1.35rem;font-weight:900;color:var(--naranja);letter-spacing:.04em">${code}</p><p>Guarda este código y consúltalo en la sección Seguimiento.</p><button type="button" class="btn" id="copyGuideBtn">Copiar número de guía</button>`);
+        $('copyGuideBtn')?.addEventListener('click', async () => { try { await navigator.clipboard.writeText(code); toast('Número de guía copiado.'); } catch { toast('Copia manualmente el número: ' + code); } });
+        e.currentTarget.reset();
+        toast('Paquete registrado localmente.');
+      });
+
+      const chatPanel = $('floatingChatPanel');
+      $('floatingChatToggle')?.addEventListener('click', () => {
+        const open = chatPanel.classList.toggle('open');
+        $('floatingChatToggle').setAttribute('aria-expanded', String(open));
+        $('floatingChatToggle').setAttribute('aria-label', open ? 'Cerrar chat' : 'Abrir chat');
+      });
+      function botReply(text) {
+        const t = text.toLowerCase();
+        if (/hola|buenas|buenos/.test(t)) return '¡Hola! 😊 Gracias por comunicarte con Pechito Courier. ¿Qué envío necesitas realizar?';
+        if (/precio|cotiz|costo|tarifa/.test(t)) return 'Puedes usar el formulario “Solicitar cotización” de esta página. Recuerda que los precios son referenciales de demostración.';
+        if (/gu[ií]a|rastre|seguimiento|paquete|env[ií]o/.test(t)) return 'Ingresa tu número de guía en la sección Seguimiento. Para probar, utiliza PC-2026-001.';
+        if (/horario|atienden|abierto/.test(t)) return 'El horario real debe ser confirmado directamente con la empresa. Esta página es una simulación.';
+        if (/gracias/.test(t)) return '¡Con mucho gusto! 💙 En Pechito Courier ponemos el pecho por tu envío.';
+        return '¡Gracias por escribirnos! Puedo orientarte sobre seguimiento y cotizaciones. También puedes revisar las secciones de esta página.';
+      }
+      $('floatingChatForm')?.addEventListener('submit', e => {
+        e.preventDefault(); const input = $('floatingChatInput'); const text = input.value.trim(); if (!text) return;
+        const messages = $('floatingChatMessages');
+        const user = document.createElement('div'); user.className = 'bubble user'; user.textContent = text; messages.appendChild(user); input.value = '';
+        setTimeout(() => { const bot = document.createElement('div'); bot.className = 'bubble'; bot.textContent = botReply(text); messages.appendChild(bot); messages.scrollTop = messages.scrollHeight; }, 450);
+        messages.scrollTop = messages.scrollHeight;
+      });
+      // Los enlaces de navegación y botones de la página conservan sus destinos originales.
+    })();
+  </script>
+
 </body>
 </html>
